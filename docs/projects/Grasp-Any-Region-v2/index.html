@@ -349,7 +349,7 @@
     <section id="results" class="section">
       <h2 class="section-title">Experimental Results</h2>
       <p class="section-subtitle">
-        Across six regional benchmarks and 11 general multimodal benchmarks, <strong>GAR-v2</strong> achieves state-of-the-art regional perception and multi-entity relational reasoning, outperforming prior specialized region MLLMs and proprietary models. Distilled into an unmodified Qwen3.5 architecture, <strong>GAR-Lite</strong> inherits strong regional comprehension—with GAR-Lite-4B even surpassing PixelRefer-7B and its own GAR-v2-4B teacher on GAR-Bench-VQA—while largely preserving the base model's general multimodal capabilities.
+        Across six regional benchmarks and 11 general multimodal benchmarks, <strong>GAR-v2</strong> achieves state-of-the-art regional perception and multi-entity relational reasoning, reaching 75.0% on both GAR-Bench-VQA and GAR-Bench-Cap. Distilled into an unmodified Qwen3.5 architecture, <strong>GAR-Lite</strong> closely matches its GAR-v2 teacher across all three model scales (2B / 4B / 9B)—with <strong>GAR-Lite-9B</strong> achieving the highest scores on DLC-Bench (68.4) and MDVP-Bench Macro (124.5) while maintaining 81.4% across 11 general benchmarks (vs. 81.7% for Qwen3.5-9B).
       </p>
 
       <div class="table-wrap">
@@ -372,20 +372,31 @@
             <tr>
               <td>GPT-4o</td>
               <td>General MLLM</td>
-              <td>53.5</td>
-              <td>51.5<sup>&dagger;</sup></td>
-              <td>61.5</td>
+              <td>55.3</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
             </tr>
             <tr>
-              <td>Gemini-2.5-Pro</td>
+              <td>o3<sup>&dagger;</sup></td>
               <td>General MLLM (Thinking)</td>
-              <td>64.2</td>
-              <td>59.3<sup>&dagger;</sup></td>
-              <td>55.8</td>
+              <td>61.6</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td>Gemini-2.5-Pro<sup>&dagger;</sup></td>
+              <td>General MLLM (Thinking)</td>
+              <td>66.0</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
@@ -398,9 +409,9 @@
               <td>47.5</td>
               <td>48.3</td>
               <td>46.7</td>
-              <td>31.33</td>
-              <td>95.38</td>
-              <td>74.70</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>74.7</td>
             </tr>
             <tr>
               <td>Qwen3.5-4B (Base)</td>
@@ -409,19 +420,30 @@
               <td>52.5</td>
               <td>47.5</td>
               <td>44.6</td>
-              <td>32.87</td>
-              <td>96.32</td>
-              <td><strong>80.10</strong></td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>80.1</td>
+            </tr>
+            <tr>
+              <td>Qwen3.5-9B (Base)</td>
+              <td>Native Qwen3.5</td>
+              <td>52.6</td>
+              <td>55.9</td>
+              <td>56.0</td>
+              <td>45.0</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td><strong>81.7</strong></td>
             </tr>
             <tr class="group-row"><td colspan="9"><em>Prior Specialized Region MLLMs</em></td></tr>
             <tr>
               <td>DAM-3B</td>
               <td>Focal Prompt + Crop</td>
               <td>38.2</td>
-              <td>13.7<sup>&dagger;</sup></td>
+              <td>29.4</td>
               <td>64.5</td>
               <td>57.2</td>
-              <td>55.0</td>
+              <td>&mdash;</td>
               <td>&mdash;</td>
               <td>&mdash;</td>
             </tr>
@@ -432,8 +454,8 @@
               <td>52.9</td>
               <td>66.1</td>
               <td>59.1</td>
-              <td>&mdash;</td>
-              <td>101.66</td>
+              <td>44.4</td>
+              <td>101.7</td>
               <td>&mdash;</td>
             </tr>
             <tr>
@@ -441,32 +463,32 @@
               <td>Qwen2.5-VL + Mask</td>
               <td>62.7</td>
               <td>67.2</td>
-              <td><strong>68.3</strong></td>
+              <td>68.3</td>
               <td>55.8</td>
-              <td>&mdash;</td>
-              <td>101.12</td>
+              <td>44.3</td>
+              <td>101.1</td>
               <td>&mdash;</td>
             </tr>
             <tr>
-              <td>GAR-1B <em>(ICLR'26)</em></td>
+              <td>GAR-v1-1B <em>(ICLR'26)</em></td>
               <td>InternVL3 + Mask/RoI</td>
               <td>50.6</td>
-              <td>60.3<sup>&dagger;</sup></td>
+              <td>61.3</td>
               <td>67.9</td>
               <td>58.4</td>
-              <td>56.0</td>
-              <td>105.16</td>
+              <td><strong>50.9</strong></td>
+              <td>105.2</td>
               <td>&mdash;</td>
             </tr>
             <tr>
-              <td>GAR-8B <em>(ICLR'26)</em></td>
+              <td>GAR-v1-8B <em>(ICLR'26)</em></td>
               <td>InternVL3 + Mask/RoI</td>
               <td>59.9</td>
-              <td>65.2<sup>&dagger;</sup></td>
+              <td>66.7</td>
               <td>67.4</td>
               <td><strong>59.2</strong></td>
-              <td><strong>64.8</strong></td>
-              <td>116.46</td>
+              <td>45.2</td>
+              <td>116.5</td>
               <td>&mdash;</td>
             </tr>
             <tr class="group-row"><td colspan="9"><em>Ours: Privileged Mask Experts (GAR-v2) &amp; Native Distilled Students (GAR-Lite)</em></td></tr>
@@ -477,20 +499,20 @@
               <td>74.0</td>
               <td>68.0</td>
               <td>57.8</td>
-              <td>49.40</td>
-              <td>113.06</td>
-              <td>48.13 <span class="delta-neg">(&minus;26.58)</span></td>
+              <td>43.7</td>
+              <td>109.8</td>
+              <td>48.1 <span class="delta-neg">(&minus;26.6)</span></td>
             </tr>
             <tr class="highlight-row-v2">
               <td><strong>GAR-v2-4B</strong></td>
               <td>Qwen3.5-4B + Mask/RoI</td>
               <td>71.9</td>
               <td><strong>75.0</strong></td>
-              <td><strong>68.3</strong></td>
+              <td>68.3</td>
               <td>57.6</td>
-              <td>50.85</td>
-              <td>114.66</td>
-              <td>59.85 <span class="delta-neg">(&minus;20.25)</span></td>
+              <td>45.4</td>
+              <td>114.7</td>
+              <td>59.9 <span class="delta-neg">(&minus;20.2)</span></td>
             </tr>
             <tr class="highlight-row-v2">
               <td><strong>GAR-v2-9B</strong></td>
@@ -499,9 +521,9 @@
               <td><strong>75.0</strong></td>
               <td>67.9</td>
               <td>58.2</td>
-              <td><strong>51.55</strong></td>
-              <td><strong>117.16</strong></td>
-              <td>&mdash;</td>
+              <td>41.7</td>
+              <td>114.4</td>
+              <td>73.1 <span class="delta-neg">(&minus;8.6)</span></td>
             </tr>
             <tr class="highlight-row-lite">
               <td><strong>GAR-Lite-2B</strong></td>
@@ -509,25 +531,40 @@
               <td>67.7</td>
               <td>70.6</td>
               <td>61.7</td>
-              <td><strong>58.5</strong></td>
-              <td>46.15</td>
-              <td>108.00</td>
-              <td>72.96 <span class="delta-keep">(&minus;1.74)</span></td>
+              <td>58.5</td>
+              <td>42.5</td>
+              <td>110.1</td>
+              <td>73.0 <span class="delta-keep">(&minus;1.7)</span></td>
             </tr>
             <tr class="highlight-row-lite">
               <td><strong>GAR-Lite-4B</strong></td>
               <td><strong>Unmodified Qwen3.5-4B</strong></td>
-              <td><strong>73.1</strong></td>
+              <td>73.1</td>
               <td>70.1</td>
               <td>65.5</td>
               <td>58.0</td>
-              <td>47.15</td>
-              <td>114.62</td>
-              <td><strong>79.79</strong> <span class="delta-keep">(&minus;0.31)</span></td>
+              <td>47.2</td>
+              <td>114.6</td>
+              <td>79.8 <span class="delta-keep">(&minus;0.3)</span></td>
+            </tr>
+            <tr class="highlight-row-lite">
+              <td><strong>GAR-Lite-9B</strong></td>
+              <td><strong>Unmodified Qwen3.5-9B</strong></td>
+              <td>74.3</td>
+              <td>70.1</td>
+              <td><strong>68.4</strong></td>
+              <td>58.5</td>
+              <td>46.6</td>
+              <td><strong>124.5</strong></td>
+              <td><strong>81.4</strong> <span class="delta-keep">(&minus;0.3)</span></td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="caption" style="margin-top: 12px;">
+        <sup>&dagger;</sup>Thinking mode for proprietary models; all Qwen3.5, GAR-v2, and GAR-Lite models run in non-thinking mode.
+        GAR-Bench-Cap, Ferret-Bench, and MDVP-Bench are evaluated under a unified GPT-5-mini judge; DLC-Bench and ParaDLC use the LLaMA-3 judge; 11-General Avg. is evaluated with VLMEvalKit under default prompts.
+      </p>
     </section>
 
     <!-- BibTeX -->
