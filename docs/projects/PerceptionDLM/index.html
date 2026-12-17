@@ -20,6 +20,28 @@
       box-shadow: 0 6px 22px rgba(155, 27, 48, 0.18);
     }
 
+    /* Venue callout */
+    .hero-venue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 1.15rem auto 0.35rem;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(155, 27, 48, 0.10), rgba(200, 134, 10, 0.09));
+      border: 1px solid rgba(155, 27, 48, 0.28);
+      color: #9B1B30;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 18px rgba(155, 27, 48, 0.10);
+    }
+    .hero-venue strong {
+      font-weight: 700;
+    }
+
     /* Teaser figure */
     .teaser-wrap { margin-top: 0.5rem; }
     .teaser-image { width: 100%; border-radius: 14px; display: block; }
@@ -111,6 +133,8 @@
         <h1 class="hero-title"><img class="hero-logo" src="assets/images/icon.png" alt="" />PerceptionDLM</h1>
         <p class="hero-subtitle">Parallel Region Perception with Multimodal Diffusion Language Models</p>
 
+        <div class="hero-venue"><span aria-hidden="true">🎉</span><span>Accepted to <strong>ICLR 2027</strong></span><span aria-hidden="true">🎉</span></div>
+
         <p class="hero-affiliation">Peking University MSALab · ByteDance</p>
 
         <div class="link-buttons">
@@ -133,6 +157,7 @@
           <p class="update-note-title">News</p>
           <ul class="update-note-list">
             <li>📌 PerceptionDLM is the first model to achieve <strong>parallel region captioning and perception</strong> by leveraging the parallel decoding nature of diffusion language models. If you find our work useful, please consider giving our <a href="https://github.com/MSALab-PKU/PerceptionDLM" target="_blank"><strong>GitHub repository</strong></a> a star and citing our paper 🙏</li>
+            <li><span class="notice-date">[2026-12]</span> 🎉 <strong>PerceptionDLM</strong> has been accepted to <strong>ICLR 2027</strong>!</li>
             <li><span class="notice-date">[2026-06]</span> We release the <a href="https://huggingface.co/collections/MSALab/perceptiondlm-model-zoo" target="_blank"><strong>model weights</strong></a>, <a href="https://huggingface.co/datasets/MSALab/PerceptionDLM-Data" target="_blank"><strong>training data</strong></a>, and <a href="https://huggingface.co/datasets/MSALab/ParaDLC-Bench" target="_blank"><strong>ParaDLC-Bench</strong></a>!</li>
             <li><span class="notice-date">[2026-06]</span> We release the PerceptionDLM <a href="https://arxiv.org/abs/2606.19534" target="_blank"><strong>paper</strong></a> on arXiv and the <a href="https://github.com/MSALab-PKU/PerceptionDLM" target="_blank"><strong>codebase</strong></a>!</li>
           </ul>
@@ -270,11 +295,12 @@
         <p style="text-align: left; margin-bottom: 1.2em; color: #4a4a5e; font-size: 1.05em;">If you found this work useful, please consider citing our paper as follows:</p>
         <p style="text-align: left; margin-bottom: 0.4em; color: #9B1B30; font-weight: 600;">PerceptionDLM</p>
         <div class="bibtex-box">
-<pre><code>@article{sun2026perceptiondlm,
-  title   = {PerceptionDLM: Parallel Region Perception with Multimodal Diffusion Language Models},
-  author  = {Sun, Yueyi and Wang, Yuhao and Li, Jason and Tian, Ye and Zhang, Tao and Mai, Jacky and Wang, Yihan and Wang, Haochen and Bai, Jinbin and Yang, Ling and Tong, Yunhai},
-  journal = {arXiv preprint arXiv:2606.19534},
-  year    = {2026}
+<pre><code>@inproceedings{sun2027perceptiondlm,
+  title     = {PerceptionDLM: Parallel Region Perception with Multimodal Diffusion Language Models},
+  author    = {Sun, Yueyi and Wang, Yuhao and Li, Jason and Tian, Ye and Zhang, Tao and Mai, Jacky and Wang, Yihan and Wang, Haochen and Bai, Jinbin and Yang, Ling and Tong, Yunhai},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2606.19534}
 }</code></pre>
         </div>
       </div>
